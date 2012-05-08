@@ -1,0 +1,1 @@
+Welcome to the OS-X-ACPI-Battery-Driver wiki!
