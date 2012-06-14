@@ -1,0 +1,6 @@
+You may use this battery driver on most generic platforms that conform to the ACPI standards listed below. The following options are available:
+* ACPI 3.x - **_BIF** method: Configure key "**UseExtendedBatteryInformationMethod**" to **false** in Info.plist and install kext.
+* ACPI 4.x - **_BIX** method: Configure key "**UseExtendedBatteryInformationMethod**" to **true** in Info.plist and install kext.
+* ACPI 5.x - Coming soon
+
+Ensure your ACPI **_BIF**, **_BIX**, **_BST** methods return data according to the [ACPI specification](http://www.acpi.info/spec.htm).
