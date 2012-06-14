@@ -7,5 +7,5 @@ The following implements an Advanced Configuration and Power Interface (ACPI) ba
 
 The driver has both generic and HP specific functionality that is configurable and it will probably work on all platforms that properly implement the **_BST**, **_BIF** and/or **_BIX** methods in their DSDT. Therefore, there are several installation methods available:
 
-* [Generic platforms](Generic-platforms)
+* [Generic platforms](wiki/Generic-platforms)
 * HP DVx platforms
