@@ -1,0 +1,11 @@
+As the HP **_BST** method on DVx isn't (IMHO) implemented correctly, DVx owners will also have to implement DSDT edits so that the **_BST** method returns proper values to the driver in order to calculate the time remaining (to charge or discharge) value. In addition, I have rewritten the **_BIF** method, created a new **_BIX** and **BBIX** (Bigger or Better **_BIX**) to correctly talk to the Smart Battery Subsystem (SBS) via the System Management Bus (SMBus) via the Embedded Controller (EC). This allows the reading of information from the battery that the HP methods do not include like cycle count, temperature and date of manufacture.
+
+* To support ACPI 3.x **_BIF** method: Configure key "**UseExtendedBatteryInformationMethod**" to **false** in Info.plist and install kext, Modify DSDT methods **UPBS**, **UPBI** and **ITOS**.
+* To support ACPI 4.x **_BIX** method: Configure key "**UseExtendedBatteryInformationMethod**" to **true** in Info.plist and install kext, Modify DSDT methods **UPBS**, **UPBI**, **ITOS** and add **_BIX**, **UPBX** and **IVBX** methods.
+* To support non-ACPI **BBIX** method: Configure key "**UseExtraBatteryInformationMethod**" to **true** in Info.plist and install kext, Modify DSDT methods **UPBS**, **UPBI** and **ITOS** and add **BBIX**, **UPBG** and **IVBG** methods.
+
+The BBIX method, although non-standard, returns **all** of the battery information available from SBS including temperature and is basically an extension of the **_BIX** method.
+
+This driver polls the battery state by default every 30 seconds. If you wish to override this value to make the system respond to battery events quicker, you can set "**BatteryPollingPeriodOverride**" in the Info.plist to the number of seconds between polls.
+
+This was tested on an HP DV8 but will likely work on any DVx model that implements similar DSDT methods. Also, I have tested this on both 32-bit/64-bit kernels and the driver has been compiled to a 10.7 32/64-bit universal (FAT) binary. It will also work on 10.7 Lion provided your DSDT methods are performing 8-bit I/O access to the SMBus if accessed through the EC, See "Optional Step 2d: Lion Support for DVx" section for details.
