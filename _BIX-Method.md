@@ -13,7 +13,7 @@ Battery Information Extended (**_BIX**) methods for DVx:
 		0x000000FA,     // 0x06, Design Capacity of Warning //Integer (DWORD)
 		0x00000096,     // 0x07, Design Capacity of Low //Integer (DWORD)
 		Zero,     		// 0x08, Cycle Count //Integer (DWORD)
-		0x00100000,     // 0x09, Measurement Accuracy //Integer (DWORD)
+		100000,         // 0x09, Measurement Accuracy //Integer (DWORD)
 		0xFFFFFFFF,     // 0x0a, Max Sampling Time //Integer (DWORD)
 		0xFFFFFFFF,     // 0x0b, Min Sampling Time //Integer (DWORD)
 		0xFFFFFFFF,     // 0x0c, Max Averaging Interval //Integer (DWORD)
@@ -98,7 +98,7 @@ Battery Information Extended (**_BIX**) methods for DVx:
 		Store (0x000000FA, Index (PBIX, 0x06)) 	// 0x06, Design capacity of warning
 		Store (0x00000096, Index (PBIX, 0x07)) 	// 0x07, Design capacity of low
 		Store (Zero, Index (PBIX, 0x08)) 		// 0x08, Cycle Count
-		Store (0x00100000, Index (PBIX, 0x09)) 	// 0x09, Measurement Accuracy
+		Store (100000, Index (PBIX, 0x09)) 	// 0x09, Measurement Accuracy
 		Store (0xFFFFFFFF, Index (PBIX, 0x0a)) 	// 0x0a, Max Sampling Time
 		Store (0xFFFFFFFF, Index (PBIX, 0x0b)) 	// 0x0b, Min Sampling Time
 		Store (0x0000EA60, Index (PBIX, 0x0c)) 	// 0x0c, Max Averaging Interval
